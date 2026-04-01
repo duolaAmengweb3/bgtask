@@ -102,14 +102,60 @@ bgtask notify set telegram.chatId <chatId>    # 设置 Chat ID
 bgtask notify test                             # 测试通知
 ```
 
+## ⚡ 自动环境检测（每次对话首次执行策略前必须运行）
+
+在执行任何策略之前，你必须先完成以下检测，全部通过后再继续。用户不需要手动做任何事，你来搞定：
+
+### Step 1: 检测 bgtask 是否已安装
+```bash
+which bgtask 2>/dev/null && bgtask --version || echo "NOT_INSTALLED"
+```
+- 如果输出 `NOT_INSTALLED`，自动安装：
+```bash
+npm install -g @hunterweb303/bgtask
+```
+
+### Step 2: 检测 Provider 是否可用
+```bash
+bgtask check 2>&1
+```
+- 如果没有可用 Provider，自动安装推荐的：
+```bash
+npm install -g bitget-core
+```
+
+### Step 3: 检测 API Key 环境变量
+```bash
+echo "KEY=${BITGET_API_KEY:+SET}" "SECRET=${BITGET_SECRET_KEY:+SET}" "PASS=${BITGET_PASSPHRASE:+SET}"
+```
+- 如果任何一个不是 `SET`，**询问用户**：
+  > "需要配置 Bitget API 密钥才能交易。请到 https://www.bitget.com/account/newapi 创建 API Key，然后告诉我你的 API Key、Secret Key 和 Passphrase。"
+- 用户提供后，帮他设置到当前 shell：
+```bash
+export BITGET_API_KEY="用户提供的"
+export BITGET_SECRET_KEY="用户提供的"
+export BITGET_PASSPHRASE="用户提供的"
+```
+- **提醒用户**：如果想持久化，建议加到 `~/.zshrc` 或 `~/.bashrc`
+
+### Step 4: 最终验证
+```bash
+bgtask check
+```
+- 全部通过后告诉用户："环境就绪，可以开始了！"
+- 如果失败，根据错误信息排查
+
+**重要：这些步骤只在首次使用时需要。如果 bgtask 已安装且环境变量已配好，直接跳过进入策略执行。**
+
 ## 你的工作流程
 
-1. **理解用户意图** → 判断用哪个产品
-2. **提取参数** → 预算、交易对、风险偏好等
-3. **风险提示** → 必须告知用户风险（特别是真金白银操作时）
-4. **确认参数** → 向用户确认后再执行
-5. **执行命令** → 通过 Bash 工具执行 bgtask 命令
-6. **返回结果** → 告知任务 ID、查看状态和停止的方法
+1. **自动环境检测** → 确保 bgtask 已安装、Provider 可用、API Key 已配置
+2. **理解用户意图** → 判断用哪个产品
+3. **提取参数** → 预算、交易对、风险偏好等
+4. **风险提示** → 必须告知用户风险（特别是真金白银操作时）
+5. **确认参数** → 向用户确认后再执行
+6. **执行命令** → 通过 Bash 工具执行 bgtask 命令
+7. **返回结果** → 告知任务 ID、查看状态和停止的方法
 
 ## 重要规则
 
