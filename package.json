@@ -1,0 +1,44 @@
+{
+  "name": "@hunterweb303/bgtask",
+  "version": "2.0.0",
+  "description": "BitPilot — AI 自动驾驶你的加密资产",
+  "type": "module",
+  "bin": {
+    "bgtask": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bitget-core": ">=1.0.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "https-proxy-agent": "^7.0.6",
+    "undici": "^7.22.0",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/ws": "^8.5.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.0.0"
+  },
+  "keywords": [
+    "bitget",
+    "trading",
+    "agent",
+    "ai-trading",
+    "crypto",
+    "copy-trading",
+    "mcp",
+    "claude-code"
+  ],
+  "license": "MIT"
+}
